@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="636" viewBox="0 0 1254 636" role="img" aria-labelledby="title desc">
+  <title id="title">WrenchPatch · 左区样例的两个候选半宽</title>
+  <desc id="desc">4 N·mm 时仅左区有解。6 N·mm 时右区也有解，线段从 (6, 4) 到 (6, 7)。灰色虚线表示整板可行集的边界。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #516576; font-size: 17px }
+    .caption { font-size: 19px; font-weight: bold }
+    .heading { font-weight: bold; font-size: 25px }
+    .note { font-size: 19px; fill: #172d3e }
+    .pin text { fill: white; font-size: 16px; font-family: monospace; font-weight: bold }
+  </style>
+  <rect width="1254" height="636" fill="#f3f6f7"/>
+  <g transform="translate(18,18)">
+    <rect width="600" height="600" rx="16" fill="white" stroke="#dbe3e7"/>
+    <text class="heading" x="300" y="44" text-anchor="middle" style="fill:#00776c">4 N·mm　仅左区相容</text>
+    <g transform="translate(0,62)">
+      <rect x="60" y="44" width="192" height="384" fill="#e3f5f1"></rect>
+      <text x="156" y="28" text-anchor="middle" class="caption" style="fill:#00776c">左区</text>
+      <rect x="252" y="44" width="96" height="384" fill="#f6f8fa"></rect>
+      <text x="300" y="28" text-anchor="middle" class="caption" style="fill:#526478">间隙</text>
+      <rect x="348" y="44" width="192" height="384" fill="#fff0e5"></rect>
+      <text x="444" y="28" text-anchor="middle" class="caption" style="fill:#b44916">右区</text>
+      <line x1="60" y1="428" x2="60" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="60" y="453" text-anchor="middle">0</text>
+      <line x1="108" y1="428" x2="108" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="108" y="453" text-anchor="middle">1</text>
+      <line x1="156" y1="428" x2="156" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="156" y="453" text-anchor="middle">2</text>
+      <line x1="204" y1="428" x2="204" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="204" y="453" text-anchor="middle">3</text>
+      <line x1="252" y1="428" x2="252" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="252" y="453" text-anchor="middle">4</text>
+      <line x1="300" y1="428" x2="300" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="300" y="453" text-anchor="middle">5</text>
+      <line x1="348" y1="428" x2="348" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="348" y="453" text-anchor="middle">6</text>
+      <line x1="396" y1="428" x2="396" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="396" y="453" text-anchor="middle">7</text>
+      <line x1="444" y1="428" x2="444" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="444" y="453" text-anchor="middle">8</text>
+      <line x1="492" y1="428" x2="492" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="492" y="453" text-anchor="middle">9</text>
+      <line x1="540" y1="428" x2="540" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="540" y="453" text-anchor="middle">10</text>
+      <line x1="60" y1="428" x2="540" y2="428" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="434" text-anchor="middle">0</text>
+      <line x1="60" y1="380" x2="540" y2="380" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="386" text-anchor="middle">1</text>
+      <line x1="60" y1="332" x2="540" y2="332" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="338" text-anchor="middle">2</text>
+      <line x1="60" y1="284" x2="540" y2="284" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="290" text-anchor="middle">3</text>
+      <line x1="60" y1="236" x2="540" y2="236" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="242" text-anchor="middle">4</text>
+      <line x1="60" y1="188" x2="540" y2="188" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="194" text-anchor="middle">5</text>
+      <line x1="60" y1="140" x2="540" y2="140" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="146" text-anchor="middle">6</text>
+      <line x1="60" y1="92" x2="540" y2="92" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="98" text-anchor="middle">7</text>
+      <line x1="60" y1="44" x2="540" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="50" text-anchor="middle">8</text>
+      <line x1="252" y1="44" x2="252" y2="428" stroke="#899da7" stroke-width="1.7" stroke-dasharray="6 4"></line>
+      <line x1="348" y1="44" x2="348" y2="428" stroke="#899da7" stroke-width="1.7" stroke-dasharray="6 4"></line>
+      <line x1="60" y1="428" x2="557" y2="428" stroke="#344c60" stroke-width="2" stroke-dasharray="none"></line>
+      <line x1="60" y1="428" x2="60" y2="30" stroke="#344c60" stroke-width="2" stroke-dasharray="none"></line>
+      <path d="M565 428l-11 -5v10z M60 20l-5 12h10z" fill="#344c60"></path>
+      <text x="531" y="478" text-anchor="middle">x (mm)</text>
+      <text x="18" y="89" text-anchor="middle" transform="rotate(-90 18 89)">y (mm)</text>
+      <polygon points="108,332 204,332 300,236 300,140 204,140 108,236" fill="#526478" stroke="#526478" stroke-linejoin="round" fill-opacity="0.13" stroke-width="3.5" stroke-dasharray="8 5"></polygon>
+      <circle cx="108" cy="332" r="3.4" fill="#526478"><title>(1, 2) mm</title></circle>
+      <circle cx="204" cy="332" r="3.4" fill="#526478"><title>(3, 2) mm</title></circle>
+      <circle cx="300" cy="236" r="3.4" fill="#526478"><title>(5, 4) mm</title></circle>
+      <circle cx="300" cy="140" r="3.4" fill="#526478"><title>(5, 6) mm</title></circle>
+      <circle cx="204" cy="140" r="3.4" fill="#526478"><title>(3, 6) mm</title></circle>
+      <circle cx="108" cy="236" r="3.4" fill="#526478"><title>(1, 4) mm</title></circle>
+      <polygon points="108,332 204,332 252,284 252,140 204,140 108,236" fill="#00776c" stroke="#00776c" stroke-linejoin="round" fill-opacity="0.32" stroke-width="2.5" stroke-dasharray="none"></polygon>
+      <circle cx="108" cy="332" r="3.4" fill="#00776c"><title>(1, 2) mm</title></circle>
+      <circle cx="204" cy="332" r="3.4" fill="#00776c"><title>(3, 2) mm</title></circle>
+      <circle cx="252" cy="284" r="3.4" fill="#00776c"><title>(4, 3) mm</title></circle>
+      <circle cx="252" cy="140" r="3.4" fill="#00776c"><title>(4, 6) mm</title></circle>
+      <circle cx="204" cy="140" r="3.4" fill="#00776c"><title>(3, 6) mm</title></circle>
+      <circle cx="108" cy="236" r="3.4" fill="#00776c"><title>(1, 4) mm</title></circle>
+    </g>
+    <text class="note" x="300" y="578" text-anchor="middle">整板 12 mm²　·　左区 19/2 mm²　·　右区为空</text>
+  </g>
+  <g transform="translate(636,18)">
+    <rect width="600" height="600" rx="16" fill="white" stroke="#dbe3e7"/>
+    <text class="heading" x="300" y="44" text-anchor="middle" style="fill:#b44916">6 N·mm　两区均相容</text>
+    <g transform="translate(0,62)">
+      <rect x="60" y="44" width="192" height="384" fill="#e3f5f1"></rect>
+      <text x="156" y="28" text-anchor="middle" class="caption" style="fill:#00776c">左区</text>
+      <rect x="252" y="44" width="96" height="384" fill="#f6f8fa"></rect>
+      <text x="300" y="28" text-anchor="middle" class="caption" style="fill:#526478">间隙</text>
+      <rect x="348" y="44" width="192" height="384" fill="#fff0e5"></rect>
+      <text x="444" y="28" text-anchor="middle" class="caption" style="fill:#b44916">右区</text>
+      <line x1="60" y1="428" x2="60" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="60" y="453" text-anchor="middle">0</text>
+      <line x1="108" y1="428" x2="108" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="108" y="453" text-anchor="middle">1</text>
+      <line x1="156" y1="428" x2="156" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="156" y="453" text-anchor="middle">2</text>
+      <line x1="204" y1="428" x2="204" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="204" y="453" text-anchor="middle">3</text>
+      <line x1="252" y1="428" x2="252" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="252" y="453" text-anchor="middle">4</text>
+      <line x1="300" y1="428" x2="300" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="300" y="453" text-anchor="middle">5</text>
+      <line x1="348" y1="428" x2="348" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="348" y="453" text-anchor="middle">6</text>
+      <line x1="396" y1="428" x2="396" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="396" y="453" text-anchor="middle">7</text>
+      <line x1="444" y1="428" x2="444" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="444" y="453" text-anchor="middle">8</text>
+      <line x1="492" y1="428" x2="492" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="492" y="453" text-anchor="middle">9</text>
+      <line x1="540" y1="428" x2="540" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="540" y="453" text-anchor="middle">10</text>
+      <line x1="60" y1="428" x2="540" y2="428" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="434" text-anchor="middle">0</text>
+      <line x1="60" y1="380" x2="540" y2="380" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="386" text-anchor="middle">1</text>
+      <line x1="60" y1="332" x2="540" y2="332" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="338" text-anchor="middle">2</text>
+      <line x1="60" y1="284" x2="540" y2="284" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="290" text-anchor="middle">3</text>
+      <line x1="60" y1="236" x2="540" y2="236" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="242" text-anchor="middle">4</text>
+      <line x1="60" y1="188" x2="540" y2="188" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="194" text-anchor="middle">5</text>
+      <line x1="60" y1="140" x2="540" y2="140" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="146" text-anchor="middle">6</text>
+      <line x1="60" y1="92" x2="540" y2="92" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="98" text-anchor="middle">7</text>
+      <line x1="60" y1="44" x2="540" y2="44" stroke="#cddade" stroke-width="1" stroke-dasharray="none"></line>
+      <text x="41" y="50" text-anchor="middle">8</text>
+      <line x1="252" y1="44" x2="252" y2="428" stroke="#899da7" stroke-width="1.7" stroke-dasharray="6 4"></line>
+      <line x1="348" y1="44" x2="348" y2="428" stroke="#899da7" stroke-width="1.7" stroke-dasharray="6 4"></line>
+      <line x1="60" y1="428" x2="557" y2="428" stroke="#344c60" stroke-width="2" stroke-dasharray="none"></line>
+      <line x1="60" y1="428" x2="60" y2="30" stroke="#344c60" stroke-width="2" stroke-dasharray="none"></line>
+      <path d="M565 428l-11 -5v10z M60 20l-5 12h10z" fill="#344c60"></path>
+      <text x="531" y="478" text-anchor="middle">x (mm)</text>
+      <text x="18" y="89" text-anchor="middle" transform="rotate(-90 18 89)">y (mm)</text>
+      <polygon points="60,380 204,380 348,236 348,92 204,92 60,236" fill="#526478" stroke="#526478" stroke-linejoin="round" fill-opacity="0.13" stroke-width="3.5" stroke-dasharray="8 5"></polygon>
+      <circle cx="60" cy="380" r="3.4" fill="#526478"><title>(0, 1) mm</title></circle>
+      <circle cx="204" cy="380" r="3.4" fill="#526478"><title>(3, 1) mm</title></circle>
+      <circle cx="348" cy="236" r="3.4" fill="#526478"><title>(6, 4) mm</title></circle>
+      <circle cx="348" cy="92" r="3.4" fill="#526478"><title>(6, 7) mm</title></circle>
+      <circle cx="204" cy="92" r="3.4" fill="#526478"><title>(3, 7) mm</title></circle>
+      <circle cx="60" cy="236" r="3.4" fill="#526478"><title>(0, 4) mm</title></circle>
+      <polygon points="60,380 204,380 252,332 252,92 204,92 60,236" fill="#00776c" stroke="#00776c" stroke-linejoin="round" fill-opacity="0.32" stroke-width="2.5" stroke-dasharray="none"></polygon>
+      <circle cx="60" cy="380" r="3.4" fill="#00776c"><title>(0, 1) mm</title></circle>
+      <circle cx="204" cy="380" r="3.4" fill="#00776c"><title>(3, 1) mm</title></circle>
+      <circle cx="252" cy="332" r="3.4" fill="#00776c"><title>(4, 2) mm</title></circle>
+      <circle cx="252" cy="92" r="3.4" fill="#00776c"><title>(4, 7) mm</title></circle>
+      <circle cx="204" cy="92" r="3.4" fill="#00776c"><title>(3, 7) mm</title></circle>
+      <circle cx="60" cy="236" r="3.4" fill="#00776c"><title>(0, 4) mm</title></circle>
+      <line x1="348" y1="236" x2="348" y2="92" stroke="#b44916" stroke-width="6" stroke-dasharray="none"></line>
+      <circle cx="348" cy="236" r="5" fill="#b44916"></circle>
+      <circle cx="348" cy="92" r="5" fill="#b44916"></circle>
+      <g id="pin-left" class="pin" aria-label="左区见证点 (0, 1)"><circle cx="60" cy="380" r="12" fill="white" stroke="#00776c" stroke-width="2" class="halo"></circle><circle cx="60" cy="380" r="7" fill="#00776c"></circle><rect x="75" y="343" width="108" height="29" rx="5" fill="#00776c"></rect><text x="129" y="363" text-anchor="middle">L (0, 1)</text></g>
+      <g id="pin-right" class="pin" aria-label="右区见证点 (6, 4)"><circle cx="348" cy="236" r="12" fill="white" stroke="#b44916" stroke-width="2" class="halo"></circle><circle cx="348" cy="236" r="7" fill="#b44916"></circle><rect x="363" y="199" width="108" height="29" rx="5" fill="#b44916"></rect><text x="417" y="219" text-anchor="middle">R (6, 4)</text></g>
+    </g>
+    <text class="note" x="300" y="578" text-anchor="middle">右区为线段　x = 6，4 ≤ y ≤ 7　·　面积 0 mm²</text>
+  </g>
+</svg>

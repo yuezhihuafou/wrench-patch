@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WrenchPatch · 平板接触点辨识</title>
+<style>
+:root {
+  --ink:#172d3e; --dim:#516576; --muted:#e0e6e9; --wash:#f3f6f7;
+  --left:#00776c; --right:#b44916; --board:#526478;
+  --mono:ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--wash); color:var(--ink); font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+header { background:white; border-bottom:1px solid var(--muted) }
+.wrap { width:min(1140px, 94%); margin:auto }
+.bar,.brand,.row,.intro,.legend { display:flex; align-items:center; gap:12px }
+.bar,.intro,.row { justify-content:space-between }
+.bar { min-height:66px }
+.brand { font:bold 22px/1.1 Arial,sans-serif; letter-spacing:-.6px }
+.brand svg { width:35px; height:35px }
+label,button,summary,select { cursor:pointer }
+button,select { font:inherit; color:inherit; background:white; border:1px solid #cbd6dc; border-radius:8px }
+button { min-height:42px; font-weight:600 }
+button:hover:not(:disabled),select:hover { border-color:var(--left) }
+:focus-visible { outline:3px solid #3b81ca; outline-offset:3px }
+button:disabled { cursor:default; color:#5f7180; background:var(--wash); border-color:var(--muted) }
+select { padding:7px 8px; width:224px; max-width:100%; font-size:14px }
+.selector { display:flex; align-items:center; gap:12px; color:var(--dim); font-size:14px }
+.selector select { color:var(--ink) }
+.intro { padding:24px 0 21px; flex-wrap:wrap }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(23px,3vw,30px); letter-spacing:-.5px; line-height:1.35 }
+h2 { font-size:17px; font-weight:650 }
+#answer { color:var(--left); font-size:17px; font-weight:600; margin-top:5px }
+.reading { display:grid; grid-template-columns:auto 1fr auto; column-gap:15px; color:var(--dim); font-size:14px }
+.reading b,.num { font:600 15px/1.65 var(--mono); color:var(--ink); font-variant-numeric:tabular-nums }
+.layout { display:grid; grid-template-columns:minmax(0,1.32fr) minmax(370px,1fr); gap:20px; align-items:start }
+.panel { border:1px solid #dbe3e7; border-radius:15px; background:white; box-shadow:0 2px 4px #19313e05 }
+.plot { padding:19px 23px 13px }
+.toggle { display:flex; align-items:center; gap:7px; font-size:14px; color:var(--dim) }
+input { width:17px; height:17px; margin:0; accent-color:var(--left) }
+#plate { display:block; width:100%; max-height:466px; margin:8px auto 4px; overflow:visible }
+#plate text { fill:var(--dim); font:16px var(--mono) }
+#plate .caption { font:600 16px system-ui,sans-serif }
+#plate .pin { cursor:pointer }
+#plate .pin text { fill:white; font:bold 15px var(--mono) }
+#plate .pin:hover .halo,#plate .active .halo { stroke-width:4; stroke:var(--ink) }
+.legend { flex-wrap:wrap; justify-content:center; gap:8px 23px; font-size:13px; color:var(--dim) }
+.key { display:inline-block; width:17px; height:12px; border:2px solid currentColor; border-radius:2px; margin-right:7px; vertical-align:-1px }
+.key.board { color:var(--board); border-style:dashed; background:#e7edf2 }
+.key.left { color:var(--left); background:#94ded0 }
+.key.right { color:var(--right); background:#ffbf91 }
+details { margin-top:15px; border-top:1px solid var(--muted); padding-top:11px; font-size:14px }
+summary { color:var(--dim) }
+#vertices { padding-top:7px; overflow-wrap:anywhere }
+#vertices .num { font-size:13px; font-weight:500 }
+section.controls { padding:21px 23px }
+#target { font-size:14px; color:var(--dim) }
+#levels { display:flex; gap:7px; margin:13px 0 }
+#levels button { flex:1; font:600 18px var(--mono); min-width:0 }
+#levels button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink); box-shadow:inset 0 -4px #54d0bc }
+#prior { color:var(--dim); font-size:14px }
+.status { border-top:1px solid var(--muted); margin-top:17px; padding-top:16px }
+#verdict { font-size:22px; line-height:1.4; letter-spacing:-.4px }
+#note { color:var(--dim); margin:6px 0 11px; font-size:14px }
+table { width:100%; border-spacing:0; text-align:left; font-size:14px; margin-bottom:17px }
+td,th { padding:5px 8px; font-weight:500 }
+thead { color:var(--dim); font-size:13px; background:var(--wash) }
+td:last-child,thead th:last-child { text-align:right }
+tbody tr>* { border-bottom:1px solid #ecf0f1 }
+.left { color:var(--left) }
+.right { color:var(--right) }
+#conflict { width:100%; color:white; background:var(--left); border-color:transparent }
+#conflict:disabled { background:#e9eff1; color:var(--dim) }
+#conflict:hover:enabled { background:#00594f }
+#reason { color:var(--dim); font-size:14px; margin-top:8px }
+#witnesses { margin-top:14px }
+#witnesses h2 { font-size:14px; margin-bottom:6px }
+#points { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+#points button { display:grid; gap:3px; padding:9px 11px; text-align:left; font-weight:600; font-size:14px }
+#points .left { background:#eefaf8; border-color:#b6e0db }
+#points .right { background:#fff6ef; border-color:#f1cfb9 }
+#points [aria-pressed=true] { box-shadow:0 0 0 2px currentColor }
+#points small { color:var(--dim); font:13px/1.5 system-ui,sans-serif }
+#points .num { font-size:13px }
+#shared { margin-top:7px; font-size:14px }
+footer { padding:18px 0 24px; color:var(--dim); font-size:13px; display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between }
+@media(max-width:860px) {
+  .wrap { width:min(94%,648px) }
+  .intro { padding:18px 0 14px }
+  .layout { grid-template-columns:1fr; gap:14px }
+  .reading { display:flex; flex-wrap:wrap; gap:3px 8px; font-size:13px }
+  .reading b { font-size:14px }
+  .reading span:nth-child(3) { margin-right:8px }
+  #answer { font-size:15px }
+}
+@media(max-width:540px) {
+  .brand { font-size:17px; gap:6px }
+  .brand svg { width:26px; height:26px }
+  .bar { min-height:56px; gap:8px }
+  .selector span { display:none }
+  select { font-size:13px; width:min(47vw,200px); padding:7px 3px }
+  section.controls,.plot { padding:14px }
+  #plate text { font-size:19px }
+  #plate .caption { font-size:20px }
+  #plate .pin text { font-size:17px }
+  .legend { gap:5px 12px; font-size:12px }
+  .key { width:14px; margin-right:4px }
+  #points button { padding:8px }
+  #points .num { font-size:12px }
+}
+@media(max-width:375px) { #points { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#193246"/>
+        <path d="M6 21 18 14 30 21 18 28Z" fill="#64dac0"/>
+        <path d="M18 5v15 M13 10l5-5 5 5" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="18" cy="21" r="2.5" fill="#193246"/>
+      </svg>
+      WrenchPatch
+    </div>
+    <label class="selector"><span>合成样例</span>
+      <select id="case" aria-label="合成样例">{{OPTIONS}}</select>
+    </label>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>平板接触点辨识</h1>
+      <p id="answer" aria-live="polite"></p>
+    </div>
+    <div class="reading" aria-label="输入读数，按 x、y、z 排列">
+      <span>力 F</span><b id="force"></b><span>N</span>
+      <span>力矩 τ</span><b id="torque"></b><span>N·mm</span>
+    </div>
+  </div>
+  <div class="layout">
+    <section class="panel plot">
+      <div class="row">
+        <h2>接触点可行集</h2>
+        <label class="toggle"><input id="board-only" type="checkbox">仅看整板</label>
+      </div>
+      <svg id="plate" viewBox="0 0 600 488" role="group" aria-label="平板俯视图，单位毫米，纵轴向上"></svg>
+      <div class="legend" id="legend"></div>
+      <details>
+        <summary>查看精确顶点（mm）</summary>
+        <div id="vertices"></div>
+      </details>
+    </section>
+    <section class="panel controls">
+      <div class="row">
+        <h2>误差半宽（N·mm）</h2><span id="target"></span>
+      </div>
+      <div id="levels" role="group" aria-label="候选半宽，单位 N·mm"></div>
+      <p id="prior"></p>
+      <div class="status" aria-live="polite">
+        <h2 id="verdict"></h2>
+        <p id="note"></p>
+      </div>
+      <table aria-label="当前档各可行集">
+        <thead><tr><th>范围</th><th>形状</th><th>面积（mm²）</th></tr></thead>
+        <tbody id="regions"></tbody>
+      </table>
+      <div id="comparison">
+        <button id="conflict">查看首次冲突</button>
+        <p id="reason"></p>
+        <div id="witnesses" hidden>
+          <h2 id="limit"></h2>
+          <div id="points"></div>
+          <p id="shared"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <span>静态单点力 · 力向量精确已知 · 无自由力偶</span>
+    <span>仅比较给定候选，不能据此选定真实传感器。</span>
+  </footer>
+</main>
+<script id="cases" type="application/json">{{CASES}}</script>
+<script id="checks" type="application/json">{{CHECKS}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const cases = JSON.parse(el("cases").textContent);
+const checks = JSON.parse(el("checks").textContent);
+const names = {board: "整板", left: "左区", right: "右区"};
+const kinds = {empty: "空集", point: "孤点", segment: "线段", polygon: "多边形"};
+const states = {left_only: "仅左区相容", right_only: "仅右区相容", both: "两区均相容",
+                gap_only: "仅间隙相容", empty: "整板无解"};
+const vector = values => "(" + values.join(", ") + ")";
+const vertices = shape => shape.vertices_mm.map(vector).join("  ") || "空集";
+let caseName, input, result, level;
+
+function selectCase() {
+  caseName = el("case").value;
+  ({input, result} = cases[caseName]);
+  el("force").textContent = vector(input.force_n);
+  el("torque").textContent = vector(input.torque_nmm);
+  el("target").textContent = "目标 · " + names[result.target];
+  const buttons = result.levels.map(row => {
+    const button = document.createElement("button");
+    button.textContent = row.h_nmm;
+    button.setAttribute("aria-label", row.h_nmm + " N·mm");
+    button.addEventListener("click", () => selectLevel(row));
+    return button;
+  });
+  el("levels").replaceChildren(...buttons);
+  const start = result.levels.find(row => row.h_nmm === result.max_ok_nmm);
+  selectLevel(["left", "right"].includes(caseName) && start ? start : result.levels[0]);
+}
+
+function selectLevel(row) {
+  level = row;
+  Array.from(el("levels").children).forEach((button, i) => {
+    button.setAttribute("aria-pressed", result.levels[i] === row);
+  });
+  render();
+}
+
+function explain(boardOnly) {
+  if (level.board.kind === "empty") return "这次读数与给定模型、板面范围和误差不相容。";
+  if (caseName === "zero") return "整块平板都与读数相容。零读数无法证明发生过接触。";
+  if (boardOnly) {
+    if (level.board.kind === "polygon") return "灰色范围内的点都与读数相容。可展开图下的精确顶点核对坐标。";
+    return "整板可行点的坐标或线段端点为 " + vertices(level.board) + " mm。";
+  }
+  if (level.state === "gap_only") return "可行点位于两个闭标区之间，在标区先验下无解。";
+  if (level.state === "both") {
+    const opposite = result.target === "left" ? "right" : "left";
+    const shape = level[opposite];
+    if (shape.kind === "segment" || shape.kind === "point") {
+      return `${names[opposite]}出现${kinds[shape.kind]} ${vertices(shape)} mm。面积虽为零，该区已有可行点。`;
+    }
+    return "两个标区内都能找到与读数相容的点，无法区分。";
+  }
+  const target = level[result.target];
+  if (target.kind === "empty") return "只有非目标区与读数相容，本档不可用。";
+  if (target.kind !== "polygon") return `${names[result.target]}${kinds[target.kind]} ${vertices(target)} mm 与读数相容。`;
+  if (target.area_mm2 !== level.board.area_mm2) {
+    return "灰色轮廓延伸到间隙。只有在标区先验下，才能排除那部分可行点。";
+  }
+  return "可行集只命中指定标区，本档可用。";
+}
+
+function render() {
+  const boardOnly = el("board-only").checked;
+  const regions = boardOnly ? ["board"] : ["board", "left", "right"];
+  const atConflict = !boardOnly && level.h_nmm === result.first_conflict_nmm;
+  el("answer").textContent = boardOnly ? "标区先验已撤下，仅展示整板可行集"
+    : el("case").selectedOptions[0].dataset.summary;
+  el("comparison").hidden = boardOnly;
+  el("prior").textContent = boardOnly ? "先验已撤下，暂停标区判断和选档。"
+    : "标区先验要求接触点位于两个闭标区的并集内。";
+  el("verdict").textContent = boardOnly ? "整板 · " + kinds[level.board.kind] : states[level.state];
+  el("note").textContent = explain(boardOnly);
+  el("regions").innerHTML = regions.map(key => `
+    <tr><th scope="row" class="${key}">${names[key]}</th><td>${kinds[level[key].kind]}</td>
+    <td class="num">${level[key].area_mm2}</td></tr>`).join("");
+  el("vertices").innerHTML = regions.map(key =>
+    `<p>${names[key]}　<span class="num">${vertices(level[key])}</span></p>`).join("");
+  el("legend").innerHTML = regions.map(key =>
+    `<span><i class="key ${key}"></i>${names[key]}可行集</span>`).join("");
+
+  const first = result.first_conflict_nmm;
+  el("conflict").disabled = first === null;
+  el("conflict").textContent = "查看首次冲突" + (first === null ? "" : ` · ${first} N·mm`);
+  el("reason").textContent = first === null ? "给定候选中没有两区同时相容的档位。" : "";
+  el("reason").hidden = first !== null;
+  el("witnesses").hidden = !atConflict;
+  drawPlate(boardOnly, atConflict);
+  if (atConflict) showChecks();
+}
+
+function showChecks() {
+  const witnesses = result.witnesses_mm;
+  el("limit").textContent = `见证点回算 · 各轴绝对误差 ≤ ${level.h_nmm} N·mm`;
+  el("points").replaceChildren();
+  for (const side of ["left", "right"]) {
+    const {predicted_nmm, errors_nmm} = checks[caseName][side];
+    const button = document.createElement("button");
+    button.id = "check-" + side;
+    button.className = side;
+    button.setAttribute("aria-pressed", "false");
+    button.innerHTML = `<span>${names[side]} ${vector(witnesses[side])} mm</span>
+      <small>预测力矩 τ̂</small><span class="num">${vector(predicted_nmm)}</span>
+      <small>绝对误差</small><span class="num">${vector(errors_nmm)}</span>`;
+    button.addEventListener("click", () => highlight(side));
+    el("points").append(button);
+  }
+  el("shared").textContent = vector(witnesses.left) === vector(witnesses.right)
+    ? "两点重合，位于两区共有的闭边界上。" : "点选图中标记或回算值，可突出显示对应见证点。";
+}
+
+function highlight(side) {
+  for (const key of ["left", "right"]) {
+    el("pin-" + key).classList.toggle("active", key === side);
+    el("pin-" + key).setAttribute("aria-pressed", key === side);
+    el("check-" + key).setAttribute("aria-pressed", key === side);
+  }
+}
+
+// Only the SVG projection converts a rational coordinate to a screen number.
+function drawPlate(boardOnly, atConflict) {
+  const svg = el("plate");
+  svg.replaceChildren();
+  function add(tag, attrs, text, parent = svg) {
+    const child = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) child.setAttribute(key, value);
+    if (text !== undefined) child.textContent = text;
+    parent.append(child);
+    return child;
+  }
+  const [x0, x1, y0, y1] = input.plate_mm;
+  const [l, r] = input.split_mm;
+  const scale = Math.min(480 / (x1 - x0), 384 / (y1 - y0));
+  const X = x => 60 + (x - x0) * scale;
+  const Y = y => 428 - (y - y0) * scale;
+  const project = ([x, y]) => {
+    function number(value) {
+      const [n, d = "1"] = value.split("/");
+      return Number(n) / Number(d);
+    }
+    return [X(number(x)), Y(number(y))];
+  };
+  const colors = {board:"#526478", left:"#00776c", right:"#b44916"};
+  const label = (x, y, text, attrs = {}) =>
+    add("text", {x, y, "text-anchor":"middle", ...attrs}, text);
+  const line = (x1, y1, x2, y2, stroke, width = 1, dash = "none") =>
+    add("line", {x1, y1, x2, y2, stroke, "stroke-width":width, "stroke-dasharray":dash});
+  function zone(a, b, title, fill, color) {
+    add("rect", {x:X(a), y:Y(y1), width:X(b)-X(a), height:Y(y0)-Y(y1), fill});
+    label((X(a)+X(b))/2, Y(y1)-16, title, {class:"caption", style:"fill:" + color});
+  }
+
+  if (boardOnly) zone(x0, x1, "整板", "#f6f9fb", colors.board);
+  else {
+    zone(x0, l, "左区", "#e3f5f1", colors.left);
+    if (l < r) zone(l, r, "间隙", "#f6f8fa", colors.board);
+    zone(r, x1, "右区", "#fff0e5", colors.right);
+  }
+  for (let x = x0; x <= x1; x++) {
+    line(X(x), Y(y0), X(x), Y(y1), "#cddade");
+    label(X(x), Y(y0) + 25, x);
+  }
+  for (let y = y0; y <= y1; y++) {
+    line(X(x0), Y(y), X(x1), Y(y), "#cddade");
+    label(X(x0) - 19, Y(y) + 6, y);
+  }
+  if (!boardOnly) {
+    for (const boundary of [l, r]) line(X(boundary), Y(y1), X(boundary), Y(y0), "#899da7", 1.7, "6 4");
+  }
+  line(X(x0), Y(y0), X(x1) + 17, Y(y0), "#344c60", 2);
+  line(X(x0), Y(y0), X(x0), Y(y1) - 14, "#344c60", 2);
+  add("path", {d:"M565 428l-11 -5v10z M60 20l-5 12h10z", fill:"#344c60"});
+  label(531, 478, "x (mm)");
+  label(18, 89, "y (mm)", {transform:"rotate(-90 18 89)"});
+
+  function shape(key) {
+    const {kind, vertices_mm} = level[key];
+    const pts = vertices_mm.map(project);
+    const board = key === "board";
+    const stroke = colors[key];
+    if (kind === "empty") return;
+    if (kind === "polygon") {
+      add("polygon", {points:pts.join(" "), fill:stroke, stroke, "stroke-linejoin":"round",
+        "fill-opacity":board ? 0.13 : 0.32, "stroke-width":board ? 3.5 : 2.5,
+        "stroke-dasharray":board ? "8 5" : "none"});
+      pts.forEach(([cx, cy], i) => {
+        const dot = add("circle", {cx, cy, r:3.4, fill:stroke});
+        add("title", {}, vector(vertices_mm[i]) + " mm", dot);
+      });
+    } else if (kind === "segment") {
+      const [[ax, ay], [bx, by]] = pts;
+      line(ax, ay, bx, by, stroke, board ? 10 : 6);
+      for (const [cx, cy] of pts) add("circle", {cx, cy, r:5, fill:stroke});
+    } else {
+      const [[cx, cy]] = pts;
+      add("circle", {cx, cy, r:board ? 10 : 7, fill:stroke, stroke:"white", "stroke-width":2});
+    }
+  }
+  shape("board");
+  if (!boardOnly) {
+    shape("left");
+    shape("right");
+  }
+  if (level.board.kind === "empty") label(300, 237, "整板无可行点", {class:"caption"});
+  if (!atConflict) return;
+
+  for (const side of ["left", "right"]) {
+    const point = result.witnesses_mm[side];
+    const [cx, cy] = project(point);
+    const tag = (side === "left" ? "L " : "R ") + vector(point);
+    const stroke = colors[side];
+    const pin = add("g", {id:"pin-" + side, class:"pin", tabindex:0, role:"button",
+      "aria-label":names[side] + "见证点 " + vector(point), "aria-pressed":"false"});
+    const placeLeft = cx > 418 || (side === "left" && cx > 182);
+    const tx = placeLeft ? cx - 123 : cx + 15;
+    const ty = cy < 89 ? cy + 10 : cy - 37;
+    add("circle", {cx, cy, r:12, fill:"white", stroke, "stroke-width":2, class:"halo"}, undefined, pin);
+    add("circle", {cx, cy, r:7, fill:stroke}, undefined, pin);
+    add("rect", {x:tx, y:ty, width:108, height:29, rx:5, fill:stroke}, undefined, pin);
+    add("text", {x:tx+54, y:ty+20, "text-anchor":"middle"}, tag, pin);
+    pin.addEventListener("click", () => highlight(side));
+    pin.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        highlight(side);
+      }
+    });
+  }
+}
+
+el("case").addEventListener("change", selectCase);
+el("board-only").addEventListener("change", render);
+el("conflict").addEventListener("click", () => {
+  selectLevel(result.levels.find(row => row.h_nmm === result.first_conflict_nmm));
+});
+selectCase();
+</script>
+</body>
+</html>

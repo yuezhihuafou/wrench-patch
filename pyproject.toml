@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel>=0.42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors = [{name = "Wangyu Sun", email = "sunwangyu25@mails.ucas.ac.cn"}]
+name = "wrench-patch"
+version = "0.1.0"
+description = "Exact planar contact feasibility from a static wrench"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["wrenchpatch", "examples"]
+
+[tool.setuptools.package-data]
+wrenchpatch = ["template.html"]
+examples = ["*.json"]
+
+[project.urls]
+Repository = "https://github.com/yuezhihuafou/wrench-patch"

@@ -1,0 +1,8 @@
+{
+  "plate_mm": [0, 10, 0, 8],
+  "split_mm": [4, 6],
+  "target": "left",
+  "force_n": [2, 2, 2],
+  "torque_nmm": [8, -10, 2],
+  "half_widths_nmm": [0, 2]
+}

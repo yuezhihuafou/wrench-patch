@@ -1,0 +1,9 @@
+# Local source material and working files
+/build/
+/dist/
+*.egg-info/
+.venv/
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
